@@ -1,0 +1,27 @@
+name: probe-called
+on:
+  workflow_call:
+    inputs:
+      case:
+        type: string
+        required: true
+    secrets:
+      RLP_PROBE_ENV_ONLY:
+        required: false
+      RLP_PROBE_DUAL:
+        required: false
+      RLP_PROBE_OTHER:
+        required: false
+permissions: {}
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    environment: rlp-probe
+    steps:
+      - env:
+          ENV_ONLY: ${{ secrets.RLP_PROBE_ENV_ONLY }}
+          DUAL: ${{ secrets.RLP_PROBE_DUAL }}
+          CASE: ${{ inputs.case }}
+        run: |
+          h() { if [ -n "$1" ]; then printf 'set sha=%s' "$(printf %s "$1" | sha256sum | cut -c1-8)"; else printf unset; fi; }
+          echo "PROBE case=$CASE ENV_ONLY=$(h "$ENV_ONLY") DUAL=$(h "$DUAL")"

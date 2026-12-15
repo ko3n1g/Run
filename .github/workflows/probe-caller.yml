@@ -1,0 +1,24 @@
+name: probe-caller
+on:
+  push:
+    branches: ["ko3n1g/probe/**"]
+permissions: {}
+jobs:
+  inherit:
+    uses: ./.github/workflows/probe-called.yml
+    with:
+      case: inherit
+    secrets: inherit
+  named-both:
+    uses: ./.github/workflows/probe-called.yml
+    with:
+      case: named-both
+    secrets:
+      RLP_PROBE_ENV_ONLY: ${{ secrets.RLP_PROBE_ENV_ONLY }}
+      RLP_PROBE_DUAL: ${{ secrets.RLP_PROBE_DUAL }}
+  named-other:
+    uses: ./.github/workflows/probe-called.yml
+    with:
+      case: named-other
+    secrets:
+      RLP_PROBE_OTHER: ${{ secrets.RLP_PROBE_OTHER }}
